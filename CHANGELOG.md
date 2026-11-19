@@ -8,6 +8,7 @@
 - Both `BALANCED` and `IMMERSIVE` profiles hide **Abilities** by default and show them during combat or when `HAS_ASSIGNED_RUNE` is active.
 - `IMMERSIVE` also shows the hotbar, reticle, health, mana, and compass during combat.
 - `BALANCED` shows the reticle while holding a placeable block or decoration. With `HOLDING_BUILDING_BLOCK`, placeable consumables also show the reticle while you crouch.
+- `TARGET_ENTITY` shows the reticle when the targeted entity offers an interaction, such as taming an animal or boarding a boat.
 - Updated **Oxygen** icon.
 
 ### Configuration screen
@@ -30,7 +31,8 @@
 
 ### Compatibility and performance
 
-- Updated to Hytale API `0.8.0-pre.5` and migrated the build to Maven.
+- Updated to Hytale API `0.8.0-pre.6` and migrated the build to Maven.
+- Updated NPC combat detection to use Hytale's new `NPCComponent`.
 - Adapted HUD updates and asynchronous player configuration saves to the updated Hytale server scheduler.
 - Classifies melee and ranged weapons by their attack interactions, including modded weapons. Reuses the classification for both weapon types and keeps held-item states separate from timed triggers.
 - Uses the NPC spatial index to find nearby combat candidates, reuses the player's look direction for visibility checks, and skips redundant target and attack checks.

@@ -1,11 +1,15 @@
 package com.tom.immersivehudplugin.runtime.signal;
 
+import com.hypixel.hytale.builtin.mounts.MountedComponent;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.protocol.InteractionType;
 import com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockType;
+import com.hypixel.hytale.server.core.modules.entity.component.Interactable;
+import com.hypixel.hytale.server.core.modules.interaction.Interactions;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.core.util.TargetUtil;
+import com.hypixel.hytale.server.npc.role.support.StateSupport;
 import com.tom.immersivehudplugin.config.GlobalConfig;
 import com.tom.immersivehudplugin.hud.trigger.HudTrigger;
 import com.tom.immersivehudplugin.runtime.PlayerHudState;
@@ -78,7 +82,7 @@ public final class ReticleSignalTracker {
                 targetRange,
                 tickContext.store()
         ) : null;
-        boolean hasEntityTarget = target != null && target.isValid() && !target.equals(tickContext.ref());
+        boolean hasEntityTarget = isInteractableEntity(target, tickContext);
 
         boolean lookingAtInteractable = false;
         var blockPos = plan.requires(HudTrigger.INTERACTABLE_BLOCK) ? TargetUtil.getTargetBlock(
@@ -93,6 +97,23 @@ public final class ReticleSignalTracker {
         }
 
         return new ReticleScanResult(hasEntityTarget, lookingAtInteractable);
+    }
+
+    private boolean isInteractableEntity(@Nullable Ref<EntityStore> target, PlayerTickContext tickContext) {
+        if (target == null || !target.isValid() || target.equals(tickContext.ref())) return false;
+
+        var store = tickContext.store();
+        if (store.getComponent(target, Interactable.getComponentType()) == null) return false;
+
+        // Hytale suppresses entity interaction prompts while the player is mounted.
+        if (store.getComponent(tickContext.ref(), MountedComponent.getComponentType()) != null) return false;
+
+        var interactions = store.getComponent(target, Interactions.getComponentType());
+        if (interactions != null && interactions.getInteractionId(InteractionType.Use) != null) return true;
+
+        // NPC behavior can enable interactions such as taming for individual players.
+        var npcState = store.getComponent(target, StateSupport.getComponentType());
+        return npcState != null && npcState.willInteractWith(tickContext.ref());
     }
 
     private record ReticleScanResult(

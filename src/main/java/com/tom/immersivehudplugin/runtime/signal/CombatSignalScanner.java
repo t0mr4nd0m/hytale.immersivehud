@@ -11,7 +11,7 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.core.util.TargetUtil;
 import com.hypixel.hytale.server.npc.blackboard.view.combat.CombatViewSystems;
 import com.hypixel.hytale.server.npc.blackboard.view.combat.InterpretedCombatData;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.NPCPlugin;
 import com.hypixel.hytale.server.npc.role.Role;
 import com.hypixel.hytale.server.npc.role.support.CombatSupport;
@@ -47,7 +47,7 @@ public final class CombatSignalScanner {
 
         if (playerTransform == null) return false;
 
-        var npcComponentType = NPCEntity.getComponentType();
+        var npcComponentType = NPCComponent.getComponentType();
         if (npcComponentType == null) return false;
 
         var spatial = store.getResource(NPCPlugin.get().getNpcSpatialResource());
@@ -58,7 +58,7 @@ public final class CombatSignalScanner {
             TransformComponent npcTransform = store.getComponent(npcRef, TransformComponent.getComponentType());
             // Spatial data is a tick snapshot; validate the current position and components.
             if (!isWithinRange(playerTransform, npcTransform, scanRange)) continue;
-            NPCEntity npc = store.getComponent(npcRef, npcComponentType);
+            NPCComponent npc = store.getComponent(npcRef, npcComponentType);
             if (npc == null || npc.getRole() == null) continue;
             if (scanNpc(npcRef, npc.getRole(), npcTransform, context)) return true;
         }

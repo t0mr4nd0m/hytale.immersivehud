@@ -136,10 +136,10 @@ HUD components supported by ImmersiveHUD
 Rules to define the visibility behaviour of dynamic HUD components.
 
 | Rule                     | Trigger condition                                                  |
-|--------------------------|--------------------------------------------------------------------|
+|--------------------------|------------------------------------------------------------------------------|
 | `HOTBAR_INPUT`           | Player changes hotbar selection                                    |
 | `CONSUMABLE_USE`         | Player is consuming food or potion                                 |
-| `TARGET_ENTITY`          | Player is targeting an entity                                      |
+| `TARGET_ENTITY`          | Player is targeting an entity that offers an interaction |
 | `INTERACTABLE_BLOCK`     | Player is looking at interactable blocks                           |
 | `HOLDING_BUILDING_BLOCK` | Player is holding a placeable item or building block               |
 | `PLAYER_MOVING`          | Player is moving                                                   |
