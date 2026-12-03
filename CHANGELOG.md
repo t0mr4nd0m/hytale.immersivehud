@@ -31,7 +31,7 @@
 
 ### Compatibility and performance
 
-- Updated to Hytale API `0.8.0-pre.7` and migrated the build to Maven.
+- Updated to Hytale API `0.8.0-pre.8` and migrated the build to Maven.
 - Updated NPC combat detection to use Hytale's new `NPCComponent`.
 - Adapted HUD updates and asynchronous player configuration saves to the updated Hytale server scheduler.
 - Classifies melee and ranged weapons by their attack interactions, including modded weapons. Reuses the classification for both weapon types and keeps held-item states separate from timed triggers.
