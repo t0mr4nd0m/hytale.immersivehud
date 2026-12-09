@@ -1,4 +1,4 @@
-# Immersive HUD
+<img src="src/main/resources/Common/UI/Custom/Assets/header.png" alt="Immersive Boats"/>
 
 <span style="color:orange">ImmersiveHUD</span> is a lightweight, fully configurable Hytale mod designed to reduce visual HUD noise without losing critical information.
 
@@ -37,10 +37,14 @@ Get <span style="color:orange">ImmersiveHUD</span> running in under a minute:
 
 ### 1. Install the mod
 
-- **CurseForge App** : (recommended)
+- **Hytale Mod Manager**: (recommended)
+  - Open Hytale
+  - Select <span style="color:orange">MODS</span> menu
+  - Search 'Immersive Hud' mod and install it
+
+- **CurseForge App** :
   - Install [CurseForge App](https://www.curseforge.com/download/app)
   - Search 'ImmersiveHud' mod and install it
-
 
 - **Manually** :
   - Download the latest release `.jar` from the [Releases](https://github.com/t0mr4nd0m/hytale.immersivehud/releases) page

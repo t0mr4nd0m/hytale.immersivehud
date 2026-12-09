@@ -116,17 +116,17 @@ $C.@PageOverlay {
             Group #WelcomeOverlay {
                 Anchor: (Left: 8, Right: 8, Top: 0, Bottom: 8);
                 LayoutMode: Top;
-                Padding: (Top: 20, Horizontal: 66);
+                Padding: (Top: 8, Horizontal: 66);
                 Background: #111c29(0.94);
                 Visible: false;
 
                 Group {
                     LayoutMode: Center;
-                    Anchor: (Height: 76);
+                    Anchor: (Height: 128);
 
                     Group {
-                        Anchor: (Width: 76, Height: 76);
-                        Background: PatchStyle(TexturePath: "Assets/ImmersiveHudIcon.png");
+                        Anchor: (Width: 640, Height: 128);
+                        Background: PatchStyle(TexturePath: "Assets/header.png");
                     }
                 }
 
