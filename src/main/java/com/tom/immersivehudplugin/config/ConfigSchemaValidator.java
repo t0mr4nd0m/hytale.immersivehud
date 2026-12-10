@@ -2,6 +2,7 @@ package com.tom.immersivehudplugin.config;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.tom.immersivehudplugin.profiles.Profile;
 
 public final class ConfigSchemaValidator {
 
@@ -17,15 +18,17 @@ public final class ConfigSchemaValidator {
         if (hasAndNotString(obj, "ConfigVersion")) return false;
         if (hasAndNotNumber(obj, "IntervalMs")) return false;
         if (hasAndNotNumber(obj, "HideDelayMs")) return false;
-        if (hasAndNotNumber(obj, "InitialHudGraceMs")) return false;
         if (hasAndNotNumber(obj, "ReticleTargetRange")) return false;
         if (hasAndNotNumber(obj, "CombatScanRange")) return false;
         if (hasAndNotNumber(obj, "PlayerCombatHorizontalFovDegrees")) return false;
         if (hasAndNotNumber(obj, "PlayerCombatVerticalFovDegrees")) return false;
         if (hasAndNotNumber(obj, "LosNpcTargetHeight")) return false;
         if (hasAndNotNumber(obj, "LosTargetEpsilon")) return false;
-        if (hasAndNotObject(obj, "DefaultHudComponents")) return false;
-        if (hasAndNotObject(obj, "DefaultDynamicHud")) return false;
+        Profile profile = ConfigJsonMapper.readDefaultProfile(obj);
+        if (profile == null || profile == Profile.CUSTOM) {
+            if (hasAndNotObject(obj, "DefaultHudComponents")) return false;
+            if (hasAndNotObject(obj, "DefaultDynamicHud")) return false;
+        }
 
         return true;
     }
@@ -36,6 +39,9 @@ public final class ConfigSchemaValidator {
         if (!isObject(root)) { return false; }
 
         JsonObject obj = root.getAsJsonObject();
+
+        Profile profile = ConfigJsonMapper.readPlayerProfile(obj);
+        if (profile != null && profile != Profile.CUSTOM) return true;
 
         if (hasAndNotObject(obj, "HudComponents")) return false;
         if (hasAndNotObject(obj, "DynamicHud")) return false;

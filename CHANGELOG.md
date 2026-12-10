@@ -1,5 +1,44 @@
 # Changelog
 
+## v1.3.0
+
+### HUD and profiles
+
+- **Abilities** are now a dynamic HUD component. You can show them during combat, while holding a ranged or melee weapon, or when holding a weapon with at least one rune assigned to an ability slot (`HAS_ASSIGNED_RUNE`).
+- Both `BALANCED` and `IMMERSIVE` profiles hide **Abilities** by default and show them during combat or when `HAS_ASSIGNED_RUNE` is active.
+- `IMMERSIVE` also shows the hotbar, reticle, health, mana, and compass during combat.
+- `BALANCED` shows the reticle while holding a placeable block or decoration. With `HOLDING_BUILDING_BLOCK`, placeable consumables also show the reticle while you crouch.
+- `TARGET_ENTITY` shows the reticle when the targeted entity offers an interaction, such as taming an animal or boarding a boat.
+- Updated **Oxygen** icon.
+
+### Configuration screen
+
+- The configuration screen opens on a player's first join with the mod enabled with a welcome overlay that introduces the mod and shows how to reopen the screen with `/ihud config`. Server administrators can turn this off with `OpenConfigOnFirstJoin` in `config.json`.
+- Renamed the tabs to **Profiles** and **Customize**, and added tooltips to both tabs and all trigger names.
+- Added language support for Spanish, French, Brazilian Portuguese, Russian, Turkish, Ukrainian, and Simplified Chinese.
+- The configuration screen only pauses private singleplayer sessions.
+- Enable the experimental crouch + open map shortcut with `configShortcut.enabled` in the global configuration. Opening the map without crouching works as usual.
+
+### Server configuration
+
+- Set `DefaultProfile` to choose the starting profile for new players. With `CUSTOM`, the mod uses the server's HUD defaults. Existing player settings are preserved.
+- Player configuration files store only the profile name for built-in presets. Custom configurations retain their HUD settings, and older files still load.
+- `HideDelayMs` now controls both the initial HUD grace period and the delay after a trigger stops. Older files still load, and `InitialHudGraceMs` is removed on the next save.
+- A zero delay now also applies to combat and keeps timed triggers visible for the current update only.
+- `IntervalMs` accepts 200–1000 ms. 
+- `ReticleTargetRange` accepts values greater than 0 and up to 24, with a fallback of 8.
+- Bar `thresholds` are clamped to 0–100.
+
+### Compatibility and performance
+
+- Updated to Hytale API `0.8.0` and migrated the build to Maven.
+- Updated NPC combat detection to use Hytale's new `NPCComponent`.
+- Adapted HUD updates and asynchronous player configuration saves to the updated Hytale server scheduler.
+- Classifies melee and ranged weapons by their attack interactions, including modded weapons. Reuses the classification for both weapon types and keeps held-item states separate from timed triggers.
+- Uses the NPC spatial index to find nearby combat candidates, reuses the player's look direction for visibility checks, and skips redundant target and attack checks.
+- Runs only the detectors needed by active rules on hidden HUD components. Reuses immutable profile and rule definitions while keeping each player's configuration independently editable.
+- Saves configuration files atomically. Player saves use snapshots and revision tracking, and failed disconnect saves are retried at shutdown.
+
 ## v1.2.9
 
 **Features**
@@ -167,6 +206,6 @@
 
 **Commands**
 * `/ihud status` : check ihud player configuration
-* `/ihud toggle` <component> <action> : toggle hud components. actions:[show|hide]
-* `/ihud rules` <component> <action> <rule> : list, clear, add or remove rules from dynamic hud components. actions:[list|clear|add|remove]
-* `/ihud profile` <profile> : apply quick setup. profiles:[default|immersive|disabled]
+* `/ihud toggle` <component> <action> : toggle hud components. actions: (show|hide)
+* `/ihud rules` <component> <action> <rule> : list, clear, add or remove rules from dynamic hud components. actions: (list|clear|add|remove)
+* `/ihud profile` <profile> : apply quick setup. profiles: (default|immersive|disabled)

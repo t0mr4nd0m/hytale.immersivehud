@@ -124,6 +124,7 @@ final class HudComponentCatalog {
                                 HudTrigger.CONSUMABLE_USE,
                                 HudTrigger.TARGET_ENTITY,
                                 HudTrigger.INTERACTABLE_BLOCK,
+                                HudTrigger.HOLDING_BUILDING_BLOCK,
                                 HudTrigger.HOLDING_RANGED_WEAPON,
                                 HudTrigger.IN_COMBAT
                         ),
@@ -240,14 +241,26 @@ final class HudComponentCatalog {
                         ),
                         null
                 ),
-                staticComponent(
+                dynamicComponent(
                         "abilities",
                         "Abilities",
                         HudComponentRegistry.Group.UI,
                         Abilities,
                         HudComponentsConfig::isHideAbilitiesHud,
                         HudComponentsConfig::setHideAbilitiesHud,
-                        true
+                        DynamicHudConfig::getAbilities,
+                        EnumSet.of(
+                                HudTrigger.HAS_ASSIGNED_RUNE,
+                                HudTrigger.IN_COMBAT,
+                                HudTrigger.HOLDING_RANGED_WEAPON,
+                                HudTrigger.HOLDING_MELEE_WEAPON
+                        ),
+                        EnumSet.of(
+                                HudTrigger.IN_COMBAT,
+                                HudTrigger.HOLDING_RANGED_WEAPON,
+                                HudTrigger.HOLDING_MELEE_WEAPON
+                        ),
+                        null
                 ),
                 staticComponent(
                         "inputbindings",

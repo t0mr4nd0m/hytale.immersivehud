@@ -1,11 +1,6 @@
 # Maven
 /target/
 
-# Legacy Gradle output
-.gradle/
-/build/
-.kotlin/
-
 # Server testing directory
 run/
 
@@ -35,7 +30,6 @@ bin/
 /nbbuild/
 /dist/
 /nbdist/
-/.nb-gradle/
 
 # VS Code
 .vscode/*
@@ -57,7 +51,3 @@ desktop.ini
 *.bak
 *.swp
 *~
-
-# Template specific
-libs/HytaleServer.jar
-buildSrc/

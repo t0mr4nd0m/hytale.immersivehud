@@ -2,10 +2,8 @@ package com.tom.immersivehudplugin.hud.trigger;
 
 import com.tom.immersivehudplugin.config.DynamicHudRuleConfig;
 
-import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
-import java.util.stream.Collectors;
 
 public enum HudTrigger {
 
@@ -14,6 +12,7 @@ public enum HudTrigger {
     TARGET_ENTITY           (Category.INTERACTION, Source.SIGNAL, false),
     INTERACTABLE_BLOCK      (Category.INTERACTION, Source.SIGNAL, false),
     HOLDING_BUILDING_BLOCK  (Category.INTERACTION, Source.SIGNAL, false),
+    HAS_ASSIGNED_RUNE       (Category.INTERACTION, Source.SIGNAL, false),
 
     PLAYER_MOVING           (Category.MOVEMENT, Source.SIGNAL, false),
     PLAYER_WALKING          (Category.MOVEMENT, Source.SIGNAL, false),
@@ -122,15 +121,6 @@ public enum HudTrigger {
         } catch (IllegalArgumentException ex) {
             return null;
         }
-    }
-
-    public static String displayNameUpper(HudTrigger trigger) {
-        if  (trigger == null) {
-            return "";
-        }
-        return Arrays.stream(trigger.name().split("_"))
-                .map(String::toUpperCase)
-                .collect(Collectors.joining(" "));
     }
 
     public static List<Category> displayCategoryOrder() {

@@ -1,4 +1,4 @@
-# Immersive HUD
+<img src="src/main/resources/Common/UI/Custom/Assets/header.png" alt="Immersive Boats"/>
 
 <span style="color:orange">ImmersiveHUD</span> is a lightweight, fully configurable Hytale mod designed to reduce visual HUD noise without losing critical information.
 
@@ -27,7 +27,7 @@ By T0m.R4nD0m / [t0mr4nd0m@gmail.com](mailto:t0mr4nd0m@gmail.com)
 - Built-in config profiles (balanced, immersive, vanilla)
 - Per-player configuration
 - Lightweight and performance-friendly
-- Custom config UI
+- Custom config UI, available in English, Spanish, French, Brazilian Portuguese, Russian, Turkish, Ukrainian, and Simplified Chinese
 
 ---
 
@@ -37,10 +37,14 @@ Get <span style="color:orange">ImmersiveHUD</span> running in under a minute:
 
 ### 1. Install the mod
 
-- **CurseForge App** : (recommended)
+- **Hytale Mod Manager**: (recommended)
+  - Open Hytale
+  - Select <span style="color:orange">MODS</span> menu
+  - Search 'Immersive Hud' mod and install it
+
+- **CurseForge App** :
   - Install [CurseForge App](https://www.curseforge.com/download/app)
   - Search 'ImmersiveHud' mod and install it
-
 
 - **Manually** :
   - Download the latest release `.jar` from the [Releases](https://github.com/t0mr4nd0m/hytale.immersivehud/releases) page
@@ -60,7 +64,7 @@ Get <span style="color:orange">ImmersiveHUD</span> running in under a minute:
 
 ---
 
-💡 Tip: Use command `/ihud config` to customize your HUD configuration.
+💡 Tip: Use `/ihud config` to customize your HUD.
 
 ---
 
@@ -95,37 +99,37 @@ Examples:
 
 HUD components supported by ImmersiveHUD
 
-| Component                                        | Group   | Type    | Default state | Default rules                                                                                   | Default Threshold |
-|--------------------------------------------------|---------|---------|---------------|-------------------------------------------------------------------------------------------------|-------------------|
-| <span style="color:orange">hotbar</span>         | Core    | Dynamic | Hidden        | `HOTBAR_INPUT`                                                                                  | —                 |
-| <span style="color:orange">compass</span>        | Core    | Dynamic | Hidden        | `PLAYER_MOVING`                                                                                 | —                 |
-| <span style="color:orange">reticle</span>        | Core    | Dynamic | Hidden        | `CHARGING_WEAPON` `CONSUMABLE_USE` `TARGET_ENTITY` `INTERACTABLE_BLOCK` `HOLDING_RANGED_WEAPON` | —                 |
-| <span style="color:orange">health</span> 📊      | Bars    | Dynamic | Hidden        | `HEALTH_NOT_FULL`                                                                               | 100               |
-| <span style="color:orange">stamina</span> 📊     | Bars    | Dynamic | Hidden        | `STAMINA_NOT_FULL`                                                                              | 100               |
-| <span style="color:orange">mana</span> 📊        | Bars    | Dynamic | Hidden        | `MANA_NOT_FULL`                                                                                 | 100               |
-| <span style="color:orange">oxygen</span> 📊      | Bars    | Dynamic | Hidden        | `OXYGEN_NOT_FULL`                                                                               | 100               |
-| <span style="color:orange">statusicons</span> ⚠️ | UI      | Dynamic | Visible       | `HOTBAR_INPUT`                                                                                  | —                 |
-| <span style="color:orange">ammo</span>           | UI      | Dynamic | Visible       | `HOLDING_RANGED_WEAPON`                                                                         | —                 |
-| inputbindings                                    | UI      | Static  | Hidden        | —                                                                                               | —                 |
-| abilities ✨                                     | UI      | Static  | Hidden        | —                                                                                               | —                 |
-| notifications                                    | UI      | Static  | Hidden        | —                                                                                               | —                 |
-| speedometer                                      | UI      | Static  | Visible       | —                                                                                               | —                 |
-| utilityslotselector                              | UI      | Static  | Visible       | —                                                                                               | —                 |
-| chat                                             | Social  | Static  | Visible       | —                                                                                               | —                 |
-| requests                                         | Social  | Static  | Visible       | —                                                                                               | —                 |
-| killfeed                                         | Social  | Static  | Visible       | —                                                                                               | —                 |
-| playerlist                                       | Social  | Static  | Visible       | —                                                                                               | —                 |
-| eventtitle                                       | Panels  | Static  | Visible       | —                                                                                               | —                 |
-| objectivepanel                                   | Panels  | Static  | Visible       | —                                                                                               | —                 |
-| portalpanel                                      | Panels  | Static  | Visible       | —                                                                                               | —                 |
-| sleep                                            | Panels  | Static  | Visible       | —                                                                                               | —                 |
-| blockvariantselector                             | Builder | Static  | Visible       | —                                                                                               | —                 |
-| buildertoolslegend                               | Builder | Static  | Visible       | —                                                                                               | —                 |
-| buildertoolsmaterialslotselector                 | Builder | Static  | Visible       | —                                                                                               | —                 |
+| Component                                        | Group   | Type     | Default state | Default rules                                                                                   | Default Threshold |
+|--------------------------------------------------|---------|----------|---------------|-------------------------------------------------------------------------------------------------|-------------------|
+| <span style="color:orange">hotbar</span>         | Core    | Dynamic  | Hidden        | `HOTBAR_INPUT` `IN_COMBAT` | —                 |
+| <span style="color:orange">compass</span>        | Core    | Dynamic  | Hidden        | `PLAYER_MOVING` `IN_COMBAT` | —                 |
+| <span style="color:orange">reticle</span>        | Core    | Dynamic  | Hidden        | `CHARGING_WEAPON` `CONSUMABLE_USE` `TARGET_ENTITY` `INTERACTABLE_BLOCK` `HOLDING_BUILDING_BLOCK` `HOLDING_RANGED_WEAPON` `IN_COMBAT` | —                 |
+| <span style="color:orange">health</span> 📊      | Bars    | Dynamic  | Hidden        | `HEALTH_NOT_FULL` `IN_COMBAT` | 100               |
+| <span style="color:orange">stamina</span> 📊     | Bars    | Dynamic  | Hidden        | `STAMINA_NOT_FULL` `IN_COMBAT` | 100               |
+| <span style="color:orange">mana</span> 📊        | Bars    | Dynamic  | Hidden        | `MANA_NOT_FULL` `IN_COMBAT` | 100               |
+| <span style="color:orange">oxygen</span> 📊      | Bars    | Dynamic  | Hidden        | `OXYGEN_NOT_FULL`                                                                               | 100               |
+| <span style="color:orange">statusicons</span> ⚠️| UI      | Dynamic  | Hidden        | `HOTBAR_INPUT` `IN_COMBAT` | —                 |
+| <span style="color:orange">ammo</span>           | UI      | Dynamic  | Hidden        | `HOLDING_RANGED_WEAPON` `IN_COMBAT` | —                 |
+| <span style="color:orange">abilities</span>      | UI      | Dynamic  | Hidden        | None | - |
+| inputbindings                                    | UI      | Static   | Hidden        | —                                                                                               | —                 |
+| notifications                                    | UI      | Static   | Hidden        | —                                                                                               | —                 |
+| speedometer                                      | UI      | Static   | Visible       | —                                                                                               | —                 |
+| utilityslotselector                              | UI      | Static   | Visible       | —                                                                                               | —                 |
+| chat                                             | Social  | Static   | Visible       | —                                                                                               | —                 |
+| requests                                         | Social  | Static   | Visible       | —                                                                                               | —                 |
+| killfeed                                         | Social  | Static   | Visible       | —                                                                                               | —                 |
+| playerlist                                       | Social  | Static   | Visible       | —                                                                                               | —                 |
+| eventtitle                                       | Panels  | Static   | Visible       | —                                                                                               | —                 |
+| objectivepanel                                   | Panels  | Static   | Visible       | —                                                                                               | —                 |
+| portalpanel                                      | Panels  | Static   | Visible       | —                                                                                               | —                 |
+| sleep                                            | Panels  | Static   | Visible       | —                                                                                               | —                 |
+| blockvariantselector                             | Builder | Static   | Visible       | —                                                                                               | —                 |
+| buildertoolslegend                               | Builder | Static   | Visible       | —                                                                                               | —                 |
+| buildertoolsmaterialslotselector                 | Builder | Static   | Visible       | —                                                                                               | —                 |
 
 ✨ New hud component
 
-📊 All components from `Bars` group support customizable threshold-based visibility [0-100]. If bar value is below the threshold the bar will be visible.
+📊 All components from `Bars` group support customizable threshold-based visibility (0-100). If bar value is below the threshold the bar will be visible.
 
 ⚠️ This component is affected by some kind of issue in Hytale API. See `Know Issues` section for more details and possible workarounds
 
@@ -133,39 +137,41 @@ HUD components supported by ImmersiveHUD
 
 ## 🏷️ Rules
 
-Rules to define the visibility behaviour of dynamic HUD components
+Rules to define the visibility behaviour of dynamic HUD components.
 
-| Rule                     | Trigger condition                                 |
-|--------------------------|---------------------------------------------------|
-| `HOTBAR_INPUT`           | Player changes hotbar selection                   |
-| `CONSUMABLE_USE`         | Player is consuming food or potion                |
-| `TARGET_ENTITY`          | Player is targeting an entity                     |
-| `INTERACTABLE_BLOCK`     | Player is looking at interactable blocks          |
-| `HOLDING_BUILDING_BLOCK` | Player is holding a placeable block or decoration |
-| `PLAYER_MOVING`          | Player is moving                                  |
-| `PLAYER_WALKING`         | Player is walking                                 |
-| `PLAYER_RUNNING`         | Player is running                                 |
-| `PLAYER_SPRINTING`       | Player is sprinting                               |
-| `PLAYER_MOUNTING`        | Player is mounting                                |
-| `PLAYER_FLYING`          | Player is flying                                  |
-| `PLAYER_GLIDING`         | Player is gliding                                 |
-| `PLAYER_JUMPING`         | Player is jumping                                 |
-| `PLAYER_CROUCHING`       | Player is crouching                               |
-| `PLAYER_CLIMBING`        | Player is climbing                                |
-| `PLAYER_IN_FLUID`        | Player is in fluid                                |
-| `PLAYER_ON_GROUND`       | Player is on ground                               |
-| `PLAYER_FALLING`         | Player is falling                                 |
-| `PLAYER_SITTING`         | Player is sitting                                 |
-| `PLAYER_ROLLING`         | Player is rolling                                 |
-| `CHARGING_WEAPON`        | Player is aiming or charging a weapon             |
-| `HOLDING_MELEE_WEAPON`   | Player is holding a melee weapon                  |
-| `HOLDING_RANGED_WEAPON`  | Player is holding a ranged weapon                 |
-| `BLOCKING_ATTACK`        | Player is using a weapon to block an attack       |
-| `IN_COMBAT`              | Player is engaged in combat with an hostile mob   |
-| `HEALTH_NOT_FULL`        | Health bar is not full                            |
-| `STAMINA_NOT_FULL`       | Stamina bar is not full                           |
-| `MANA_NOT_FULL`          | Mana bar is not full                              |
-| `OXYGEN_NOT_FULL`        | Oxygen bar is not full                            |
+| Rule                     | Trigger condition                                                  |
+|--------------------------|------------------------------------------------------------------------------|
+| `HOTBAR_INPUT`           | Player changes hotbar selection                                    |
+| `CONSUMABLE_USE`         | Player is consuming food or potion                                 |
+| `TARGET_ENTITY`          | Player is targeting an entity that offers an interaction |
+| `INTERACTABLE_BLOCK`     | Player is looking at interactable blocks                           |
+| `HOLDING_BUILDING_BLOCK` | Player is holding a placeable item or building block               |
+| `PLAYER_MOVING`          | Player is moving                                                   |
+| `PLAYER_WALKING`         | Player is walking                                                  |
+| `PLAYER_RUNNING`         | Player is running                                                  |
+| `PLAYER_SPRINTING`       | Player is sprinting                                                |
+| `PLAYER_MOUNTING`        | Player is mounting                                                 |
+| `PLAYER_FLYING`          | Player is flying                                                   |
+| `PLAYER_GLIDING`         | Player is gliding                                                  |
+| `PLAYER_JUMPING`         | Player is jumping                                                  |
+| `PLAYER_CROUCHING`       | Player is crouching                                                |
+| `PLAYER_CLIMBING`        | Player is climbing                                                 |
+| `PLAYER_IN_FLUID`        | Player is in fluid                                                 |
+| `PLAYER_ON_GROUND`       | Player is on ground                                                |
+| `PLAYER_FALLING`         | Player is falling                                                  |
+| `PLAYER_SITTING`         | Player is sitting                                                  |
+| `PLAYER_ROLLING`         | Player is rolling                                                  |
+| `CHARGING_WEAPON`        | Player is aiming or charging a weapon                              |
+| `HOLDING_BUILDING_BLOCK` | Player is holding a building block or placeable item and crouching |
+| `HOLDING_MELEE_WEAPON`   | Player is holding a melee weapon                                   |
+| `HAS_ASSIGNED_RUNE`      | The player is holding a weapon and at least one ability slot contains a rune |
+| `HOLDING_RANGED_WEAPON`  | Player is holding a ranged weapon                                  |
+| `BLOCKING_ATTACK`        | Player is using a weapon to block an attack                        |
+| `IN_COMBAT`              | Player is engaged in combat with an hostile mob                    |
+| `HEALTH_NOT_FULL`        | Health bar is not full                                             |
+| `STAMINA_NOT_FULL`       | Stamina bar is not full                                            |
+| `MANA_NOT_FULL`          | Mana bar is not full                                               |
+| `OXYGEN_NOT_FULL`        | Oxygen bar is not full                                             |
 
 ---
 
@@ -189,7 +195,7 @@ You can switch between them instantly.
 
 | Profile     | Description                                       |
 |-------------|---------------------------------------------------|
-| `Balanced`  | Balanced. Shows HUD components only when relevant |
+| `Balanced`  | Shows HUD components when relevant                |
 | `Immersive` | Minimal HUD, maximum immersion                    |
 | `Vanilla`   | HUD always visible (vanilla-like)                 |
 | `Custom`    | Custom profile defined by player                  |
@@ -204,13 +210,15 @@ To configure ImmersiveHud behaviour you can edit manually the player config file
 
 Use command `/ihud config` to open in-game configuration UI to manage visibility, rules and profiles interactively.
 
-1. Select one of the available profiles to start customizing your experience
-<p style="text-align:center;"><img src="assets/001_iHUD_Config_Profiles.png" alt="Immersive HUD Config Profile"/></p>
+The configuration UI pauses private singleplayer games while open. Dedicated servers and games shared over LAN or with friends keep running. Closing the UI only releases a pause initiated by ImmersiveHUD.
 
-2. Configure the visibility and rules to hide or show the different HUD elements
-<p style="text-align:center;"><img src="assets/002_iHUD_Config_Visibility_dynamic_component.png" alt="Immersive HUD Config Visibility Dynamic component"/></p>
+1. Open the **PROFILES** tab and select one of the available profiles to start customizing your experience.
+<p style="text-align:center;"><img src="assets/001_iHUD_Config_Profiles.png" alt="Immersive HUD Config Profiles"/></p>
 
-<p style="text-align:center;"><img src="assets/003_iHUD_Config_Visibility_static_components.png" alt="Immersive HUD Config Visibility Static components"/></p>
+2. Open the **CUSTOMIZE** tab to choose which HUD elements appear and configure the rules that determine when they are shown.
+<p style="text-align:center;"><img src="assets/002_iHUD_Config_Visibility_dynamic_component.png" alt="Immersive HUD Config Customize Dynamic component"/></p>
+
+<p style="text-align:center;"><img src="assets/003_iHUD_Config_Visibility_static_components.png" alt="Immersive HUD Config Customize Static components"/></p>
 
 3. Finally, press **APPLY** to save and activate your configuration and start enjoying your new Immersive HUD experience.
 
@@ -227,7 +235,28 @@ ImmersiveHud uses two configuration layers:
 
 The global configuration file is created automatically when the mod is first loaded.
 
-This file defines default settings for all players.
+Server administrators can configure HUD detection, timing, the configuration shortcut, and the initial HUD for new players. ImmersiveHud writes the two custom sections when saving with `CUSTOM`.
+
+| Parameter | Description | Min | Max | Default |
+| --- | --- | --- | --- | --- |
+| `ConfigVersion` | ImmersiveHud mod version; updated automatically. | - | - | Installed mod version |
+| `configShortcut.enabled` | Set to `true` to enable the experimental configuration shortcut for all players. | - | - | `false` |
+| `configShortcut.modifier` | Required modifier action. Currently only `CROUCH` is supported. | - | - | `CROUCH` |
+| `configShortcut.action` | Action used with crouch: `OPEN_MAP` or `OPEN_POCKET_CRAFTING`. | - | - | `OPEN_MAP` |
+| `IntervalMs` | Time between HUD updates, in milliseconds. | `200` | `1000` | `250` |
+| `HideDelayMs` | Initial wait before applying HUD visibility after the player becomes ready, and time a trigger keeps components visible after its condition ends, in milliseconds. Combat detection may extend trigger retention to bridge scans. | `0` | `3000` | `2000` |
+| `ReticleTargetRange` | Maximum distance for detecting targeted entities and interactable blocks. | `1` | `24` | `8` |
+| `CombatScanRange` | Maximum distance for detecting hostile NPCs during combat scans. | `1` | `24` | `8` |
+| `PlayerCombatHorizontalFovDegrees` | Full horizontal field of view used to detect visible hostile NPCs, in degrees. Attacking NPCs targeting the player can be detected outside it. | `90` | `120` | `90` |
+| `PlayerCombatVerticalFovDegrees` | Full vertical field of view used to detect visible hostile NPCs, in degrees. Attacking NPCs targeting the player can be detected outside it. | `45` | `70` | `70` |
+| `LosNpcTargetHeight` | Height above the NPC position used as the target for combat line-of-sight checks. | `1` | `3` | `1` |
+| `LosTargetEpsilon` | Distance subtracted from the line-of-sight ray length to avoid testing beyond the NPC target point. | `0` | `1` | `0.15` |
+| `OpenConfigOnFirstJoin` | Automatically opens the configuration screen for new players. Set to `false` to start with the default profile and let players open the screen with `/ihud config`. | - | - | `true` |
+| `DefaultProfile` | Initial profile for new players. `BALANCED`, `IMMERSIVE`, and `VANILLA` apply the selected preset. `CUSTOM` uses the two sections below. | - | - | `VANILLA` |
+| `DefaultHudComponents` | Initial component visibility with `CUSTOM`. | - | - | Component catalog defaults (Balanced profile) |
+| `DefaultDynamicHud` | Initial dynamic rules and bar thresholds with `CUSTOM`. | - | - | Component catalog defaults (Balanced profile) |
+
+Numeric values outside the listed ranges are reset to their defaults when the configuration is loaded.
 
 Configuration file path:
 
@@ -237,56 +266,87 @@ Configuration file path:
 
 > **macOS**: ~/Library/Application Support/Hytale/UserData/Saves/<world>/mods/TR_ImmersiveHud/config.json
 
-Example:
+Example with the default profile (`VANILLA`).
 
 ```json
 {
-  "ConfigVersion": "1.2.7",
+  "ConfigVersion": "1.2.9",
+  "configShortcut": {
+    "enabled": false,
+    "modifier": "CROUCH",
+    "action": "OPEN_MAP"
+  },
   "IntervalMs": 250,
   "HideDelayMs": 2000,
-  "InitialHudGraceMs": 2000,
   "ReticleTargetRange": 8.0,
   "CombatScanRange": 8.0,
   "PlayerCombatHorizontalFovDegrees": 90.0,
   "PlayerCombatVerticalFovDegrees": 70.0,
   "LosNpcTargetHeight": 1.0,
   "LosTargetEpsilon": 0.15,
+  "OpenConfigOnFirstJoin": true,
+  "DefaultProfile": "VANILLA"
+}
+```
+
+Example with `CUSTOM`, using the visibility settings and rules below.
+
+```json
+{
+  "ConfigVersion": "1.2.9",
+  "configShortcut": {
+    "enabled": false,
+    "modifier": "CROUCH",
+    "action": "OPEN_MAP"
+  },
+  "IntervalMs": 250,
+  "HideDelayMs": 2000,
+  "ReticleTargetRange": 8.0,
+  "CombatScanRange": 8.0,
+  "PlayerCombatHorizontalFovDegrees": 90.0,
+  "PlayerCombatVerticalFovDegrees": 70.0,
+  "LosNpcTargetHeight": 1.0,
+  "LosTargetEpsilon": 0.15,
+  "OpenConfigOnFirstJoin": true,
+  "DefaultProfile": "CUSTOM",
   "DefaultHudComponents": {
-    "HideHealth": true,
-    "HideStamina": true,
-    "HideMana": true,
-    "HideOxygen": false,
     "HideCompass": true,
     "HideHotbar": true,
     "HideReticle": true,
+    "HideHealth": true,
+    "HideStamina": true,
+    "HideMana": true,
+    "HideOxygen": true,
+    "HideStatusicons": true,
+    "HideAmmo": true,
     "HideAbilities": true,
-    "HideInputBindings": true,
+    "HideInputbindings": true,
     "HideNotifications": true,
-    "HideStatusIcons": false,
     "HideSpeedometer": false,
-    "HideAmmoIndicator": false,
-    "HideUtilitySlotSelector": false,
+    "HideUtilityslotselector": false,
     "HideChat": false,
     "HideRequests": false,
-    "HideKillFeed": false,
-    "HidePlayerList": false,
-    "HideEventTitle": false,
-    "HideObjectivePanel": false,
-    "HidePortalPanel": false,
+    "HideKillfeed": false,
+    "HidePlayerlist": false,
+    "HideEventtitle": false,
+    "HideObjectivepanel": false,
+    "HidePortalpanel": false,
     "HideSleep": false,
-    "HideBlockVariantSelector": false,
-    "HideBuilderToolsLegend": false,
-    "HideBuilderToolsMaterialSlotSelector": false
+    "HideBlockvariantselector": false,
+    "HideBuildertoolslegend": false,
+    "HideBuildertoolsmaterialslotselector": false
   },
   "DefaultDynamicHud": {
     "Compass": {
       "Rules": [
-        "PLAYER_MOVING"
+        "PLAYER_MOVING",
+        "IN_COMBAT"
       ]
     },
     "Hotbar": {
       "Rules": [
-        "HOTBAR_INPUT"
+        "HOTBAR_INPUT",
+        "IN_COMBAT"
       ]
     },
     "Reticle": {
@@ -294,24 +354,29 @@ Example:
         "CONSUMABLE_USE",
         "TARGET_ENTITY",
         "INTERACTABLE_BLOCK",
+        "HOLDING_BUILDING_BLOCK",
         "CHARGING_WEAPON",
-        "HOLDING_RANGED_WEAPON"
+        "HOLDING_RANGED_WEAPON",
+        "IN_COMBAT"
       ]
     },
     "Health": {
       "Rules": [
+        "IN_COMBAT",
         "HEALTH_NOT_FULL"
       ],
       "Threshold": 100.0
     },
     "Stamina": {
       "Rules": [
+        "IN_COMBAT",
         "STAMINA_NOT_FULL"
       ],
       "Threshold": 100.0
     },
     "Mana": {
       "Rules": [
+        "IN_COMBAT",
         "MANA_NOT_FULL"
       ],
       "Threshold": 100.0
@@ -324,10 +389,17 @@ Example:
     },
     "Statusicons": {
       "Rules": [
-        "HOTBAR_INPUT"
+        "HOTBAR_INPUT",
+        "IN_COMBAT"
       ]
     },
     "Ammo": {
+      "Rules": [
+        "HOLDING_RANGED_WEAPON",
+        "IN_COMBAT"
+      ]
+    },
+    "Abilities": {
       "Rules": []
     }
   }
@@ -337,7 +409,7 @@ Example:
 
 ### Player Configuration File - `<playerUuid>.json`
 
-A player configuration file is created automatically when the player first modifies HUD settings.
+A player configuration file is created automatically when the player first joins with the mod enabled, using the server defaults.
 
 Player configuration file path:
 
@@ -445,6 +517,9 @@ Name: _d79b674a-9e8f-49a2-b7b0-8adf427df179.json_
         "HOLDING_RANGED_WEAPON",
         "IN_COMBAT"
       ]
+    },
+    "Abilities": {
+      "Rules": []
     }
   }
 }
@@ -467,118 +542,155 @@ Name: _d79b674a-9e8f-49a2-b7b0-8adf427df179.json_
 ## 🔧 Building
 
 Requirements:
-- JDK 25 and Apache Maven 3.9+
-- Access to the Hytale release Maven repository
+- JDK 25
+- Maven 3.9+
+- Access to Hytale Maven repositories
 
 Build the project using:
-> mvn clean package
+> mvn clean verify
+
+Run the eight standalone regression suites with `mvn test`.
+Plugin version and Hytale build are configured in `pom.xml`.
+Maven filters `manifest.json` when copying resources.
+Asset-pack settings are configured directly in `src/main/resources/manifest.json`. 
+Import `pom.xml` to open the project in your IDE.
 
 The build produces a shaded mod jar named:
-> `target/ImmersiveHud-1.2.9.jar`
+> target/ImmersiveHud-1.2.9.jar
 
 ---
 
 ## 📁 Project Structure
 
-```terminaloutput
-src/main/java/com/tom/immersivehudplugin
+```text
+src/main/java/com/tom/immersivehudplugin/
+├── commands/
+│   ├── ConfigCmd.java
+│   └── IHudCommands.java
+├── config/
+│   ├── ConfigJsonMapper.java
+│   ├── ConfigSchemaValidator.java
+│   ├── ConfigShortcut.java
+│   ├── ConfigSupport.java
+│   ├── DynamicHudConfig.java
+│   ├── DynamicHudRuleConfig.java
+│   ├── GlobalConfig.java
+│   ├── GlobalConfigStore.java
+│   ├── HudComponentsConfig.java
+│   ├── PlayerConfig.java
+│   ├── PlayerConfigService.java
+│   └── PlayerConfigStore.java
+├── hud/
+│   ├── component/
+│   │   ├── HudComponent.java
+│   │   ├── HudComponentCatalog.java
+│   │   └── HudComponentRegistry.java
+│   └── trigger/
+│       ├── HudBarState.java
+│       ├── HudTrigger.java
+│       └── HudTriggerContext.java
+├── profiles/
+│   ├── Profile.java
+│   └── ProfilePresets.java
+├── runtime/
+│   ├── context/
+│   │   ├── HudBarStateUpdater.java
+│   │   ├── HudTriggerContextFactory.java
+│   │   ├── PlayerTickContext.java
+│   │   └── PlayerTickContextFactory.java
+│   ├── signal/
+│   │   ├── CombatScanView.java
+│   │   ├── CombatSignalScanner.java
+│   │   ├── CombatSignalTracker.java
+│   │   ├── HeldItemSignalTracker.java
+│   │   ├── HeldItemState.java
+│   │   ├── HudSignalPipeline.java
+│   │   ├── MovementSignalTracker.java
+│   │   ├── ReticleSignalTracker.java
+│   │   └── WeaponBehaviorClassifier.java
+│   ├── visibility/
+│   │   ├── HudDeltaApplier.java
+│   │   ├── HudRuleEvaluator.java
+│   │   └── HudVisibilityCoordinator.java
+│   ├── DynamicHudCache.java
+│   ├── HudDetectionPlan.java
+│   ├── HudRuntimeService.java
+│   ├── HudTickProcessor.java
+│   ├── HudTimers.java
+│   ├── PlayerHeldItemState.java
+│   ├── PlayerHudState.java
+│   └── PlayerSessionService.java
+├── ui/
+│   ├── HudConfigMapShortcut.java
+│   ├── HudConfigPauseController.java
+│   ├── HudConfigPresenter.java
+│   ├── HudConfigProfilesRenderer.java
+│   ├── HudConfigUiService.java
+│   ├── HudConfigUiSession.java
+│   ├── HudConfigView.java
+│   ├── HudConfigVisibilityRenderer.java
+│   ├── HudShortcutInputState.java
+│   ├── IHudConfigPage.java
+│   ├── VisibilityComponentSelectorRenderer.java
+│   ├── VisibilityDynamicDetailRenderer.java
+│   └── VisibilityStaticDetailRenderer.java
+└── ImmersiveHudPlugin.java
 
-ImmersiveHudPlugin.java
+src/main/resources/
+├── Common/
+│   └── UI/
+│       └── Custom/
+│           ├── Assets/  # UI icons and images
+│           ├── Views/
+│           │   ├── ProfileRow.ui
+│           │   ├── ProfilesView.ui
+│           │   ├── VisibilityComponentButton.ui
+│           │   ├── VisibilityStaticHeader.ui
+│           │   ├── VisibilityStaticRow.ui
+│           │   ├── VisibilityTriggerRow.ui
+│           │   └── VisibilityView.ui
+│           └── IHudConfigPage.ui
+├── Server/
+│   └── Languages/
+│       ├── en-US/
+│       │   └── immersivehud.lang
+│       ├── es-ES/
+│       │   └── immersivehud.lang
+│       ├── fr-FR/
+│       │   └── immersivehud.lang
+│       ├── pt-BR/
+│       │   └── immersivehud.lang
+│       ├── ru-RU/
+│       │   └── immersivehud.lang
+│       ├── tr-TR/
+│       │   └── immersivehud.lang
+│       ├── uk-UA/
+│       │   └── immersivehud.lang
+│       └── zh-CN/
+│           └── immersivehud.lang
+├── icon-256.png
+└── manifest.json
 
-  commands/
-     IHudCommands.java
-     ConfigCmd.java
-  config/
-     ConfigJsonMapper.java
-     ConfigSchemaValidator.java
-     ConfigSupport.java
-     DynamicHudConfig.java
-     DynamicHudRuleConfig.java
-     GlobalConfig.java
-     GlobalConfigStore.java
-     HudComponentsConfig.java
-     PlayerConfig.java
-     PlayerConfigService.java
-     PlayerConfigStore.java
-     
-  hud/
-     component/
-        HudComponent.java
-        HudComponentCatalog.java
-        HudComponentRegistry.java
-     trigger/
-        HudBarState.java
-        HudTrigger.java
-        HudTriggerContext.java
-        
-  profiles/
-     Profile.java
-     ProfilePresets.java
-  
-  runtime/
-     DynamicHudCache.java
-     HudRuntimeService.java
-     HudTickProcessor.java
-     HudTimers.java
-     PlayerHeldItemState.java
-     PlayerHudState.java
-     PlayerLifecycleService.java
-     context/
-        HudStateUpdater.java
-        HudTriggerContextFactory.java
-        PlayerTickContext.java
-        PLayerTickContextFactory.java
-     signal/
-        CombatSignalScanner.java
-        CombatSignalTracker.java
-        HeldItemSignalTracker.java
-        HeldItemState.java
-        HudSignalPipeline.java
-        MovementSignalTracker.java
-        ReticleSignalTracker.java
-     visibility/
-        HudDeltaApplier.java
-        HudRuleEvaluator.java
-        HudVisibilityCoordinator.java
-        
-  ui/
-     HudConfigPresenter.java
-     HudConfigProfilesRenderer.java
-     HudConfigUiService.java
-     HudConfigUiSession.java
-     HudConfigView.java
-     HudConfigVisibilityRenderer.java
-     HudConfigPage.java
-     VisibilityComponentSelectorRenderer
-     VisibilityDynamicDetailRenderer
-     VisibilityStaticDetailRenderer
-   
-src/main/resources/Common/UI/Custom/
-
-  IHudConfigPage.ui
-  
-  Assets/
-    
-  Views/
-    ProfileRow.ui
-    ProfilesView.ui
-    VisibilityComponentButton.ui
-    VisibilityStaticHeader.ui
-    VisibilityStaticRow.ui
-    VisibilityTriggerRow.ui
-    VisibilityView.ui
-
-src/main/resources/Server/Languages/
-
-  en-US/
-    immersivehud.lang
+src/test/java/com/tom/immersivehudplugin/
+├── config/
+│   ├── ConfigPersistenceTest.java
+│   └── DynamicHudRuleConfigTest.java
+├── profiles/
+│   └── ProfilePresetsTest.java
+├── runtime/
+│   ├── signal/
+│   │   ├── CombatScanTest.java
+│   │   └── WeaponBehaviorClassifierTest.java
+│   ├── HudDetectionPlanTest.java
+│   └── HudTimersTest.java
+└── ui/
+    └── HudConfigPauseControllerTest.java
 ```
 
 ---
 
 ## 🐞 Known Issues
 
-- ~~[Input Bindings do not hide completely](https://github.com/t0mr4nd0m/hytale.immersivehud/issues/7)~~ Fixed in Hytale 0.6.0
 - [Status Icons cannot be hidden](https://github.com/t0mr4nd0m/hytale.immersivehud/issues/8)
 - [Network Quality icon cannot be hidden](https://github.com/t0mr4nd0m/hytale.immersivehud/issues/9)
 
@@ -589,14 +701,9 @@ Check them in GitHub to look for workarounds or fixes.
 ## 🚧 Roadmap
 
 Possible future improvements:
-- ~~GUI configuration menu~~
-- ~~Additional dynamic triggers:~~
-  - ~~PLAYER_FLYING~~
-  - ~~PLAYER_GLIDING~~
-  - ~~IN_COMBAT~~
-- Import / export custom config profiles
 - Support for future Hytale Hud components
 - Support for Hud components from other mods (IHUD API)
+- Import / export custom config profiles
 
 ---
 

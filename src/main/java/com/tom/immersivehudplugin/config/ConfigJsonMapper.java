@@ -6,6 +6,8 @@ import com.google.gson.JsonObject;
 import com.tom.immersivehudplugin.hud.component.HudComponent;
 import com.tom.immersivehudplugin.hud.component.HudComponentRegistry;
 import com.tom.immersivehudplugin.hud.trigger.HudTrigger;
+import com.tom.immersivehudplugin.profiles.Profile;
+import com.tom.immersivehudplugin.profiles.ProfilePresets;
 
 import java.util.EnumSet;
 
@@ -16,13 +18,15 @@ public final class ConfigJsonMapper {
     private static final String CONFIG_VERSION = "ConfigVersion";
     private static final String INTERVAL_MS = "IntervalMs";
     private static final String HIDE_DELAY_MS = "HideDelayMs";
-    private static final String INITIAL_HUD_GRACE_MS = "InitialHudGraceMs";
     private static final String RETICLE_TARGET_RANGE = "ReticleTargetRange";
     private static final String COMBAT_SCAN_RANGE = "CombatScanRange";
     private static final String PLAYER_COMBAT_HORIZONTAL_FOV_DEGREES = "PlayerCombatHorizontalFovDegrees";
     private static final String PLAYER_COMBAT_VERTICAL_FOV_DEGREES = "PlayerCombatVerticalFovDegrees";
     private static final String LOS_NPC_TARGET_HEIGHT = "LosNpcTargetHeight";
     private static final String LOS_TARGET_EPSILON = "LosTargetEpsilon";
+    private static final String OPEN_CONFIG_ON_FIRST_JOIN = "OpenConfigOnFirstJoin";
+    private static final String DEFAULT_PROFILE = "DefaultProfile";
+    private static final String PROFILE = "Profile";
     private static final String DEFAULT_HUD_COMPONENTS = "DefaultHudComponents";
     private static final String DEFAULT_DYNAMIC_HUD = "DefaultDynamicHud";
     private static final String HUD_COMPONENTS = "HudComponents";
@@ -35,23 +39,28 @@ public final class ConfigJsonMapper {
         JsonObject root = new JsonObject();
 
         root.addProperty(CONFIG_VERSION, cfg.getConfigVersion());
+        root.add("configShortcut", cfg.getConfigShortcut().toJson());
         root.addProperty(INTERVAL_MS, cfg.getIntervalMs());
         root.addProperty(HIDE_DELAY_MS, cfg.getHideDelayMs());
-        root.addProperty(INITIAL_HUD_GRACE_MS, cfg.getInitialHudGraceMs());
         root.addProperty(RETICLE_TARGET_RANGE, cfg.getReticleTargetRange());
         root.addProperty(COMBAT_SCAN_RANGE, cfg.getCombatScanRange());
         root.addProperty(PLAYER_COMBAT_HORIZONTAL_FOV_DEGREES, cfg.getPlayerCombatHorizontalFovDegrees());
         root.addProperty(PLAYER_COMBAT_VERTICAL_FOV_DEGREES, cfg.getPlayerCombatVerticalFovDegrees());
         root.addProperty(LOS_NPC_TARGET_HEIGHT, cfg.getLosNpcTargetHeight());
         root.addProperty(LOS_TARGET_EPSILON, cfg.getLosTargetEpsilon());
-        root.add(DEFAULT_HUD_COMPONENTS, toJson(cfg.getDefaultHudComponents()));
-        root.add(DEFAULT_DYNAMIC_HUD, toJson(cfg.getDefaultDynamicHud()));
+        root.addProperty(OPEN_CONFIG_ON_FIRST_JOIN, cfg.isOpenConfigOnFirstJoin());
+        root.addProperty(DEFAULT_PROFILE, cfg.getDefaultProfile().name());
+        if (cfg.getDefaultProfile() == Profile.CUSTOM) {
+            root.add(DEFAULT_HUD_COMPONENTS, toJson(cfg.getDefaultHudComponents()));
+            root.add(DEFAULT_DYNAMIC_HUD, toJson(cfg.getDefaultDynamicHud()));
+        }
 
         return root;
     }
 
     public static GlobalConfig fromJsonGlobal(JsonObject root) {
         GlobalConfig cfg = new GlobalConfig();
+        cfg.setConfigShortcut(ConfigShortcut.fromJson(root == null ? null : root.get("configShortcut")));
 
         if (root == null) {
             return cfg;
@@ -65,9 +74,6 @@ public final class ConfigJsonMapper {
         }
         if (isNumber(root, HIDE_DELAY_MS)) {
             cfg.setHideDelayMs(root.get(HIDE_DELAY_MS).getAsInt());
-        }
-        if (isNumber(root, INITIAL_HUD_GRACE_MS)) {
-            cfg.setInitialHudGraceMs(root.get(INITIAL_HUD_GRACE_MS).getAsInt());
         }
         if (isNumber(root, RETICLE_TARGET_RANGE)) {
             cfg.setReticleTargetRange(root.get(RETICLE_TARGET_RANGE).getAsFloat());
@@ -88,6 +94,16 @@ public final class ConfigJsonMapper {
             cfg.setLosTargetEpsilon(root.get(LOS_TARGET_EPSILON).getAsDouble());
         }
 
+        JsonElement openConfigOnFirstJoin = root.get(OPEN_CONFIG_ON_FIRST_JOIN);
+        if (isBoolean(openConfigOnFirstJoin)) {
+            cfg.setOpenConfigOnFirstJoin(openConfigOnFirstJoin.getAsBoolean());
+        }
+
+        cfg.setDefaultProfile(readDefaultProfile(root));
+        if (cfg.getDefaultProfile() != Profile.CUSTOM) {
+            return cfg;
+        }
+
         JsonObject hudObj = getObject(root, DEFAULT_HUD_COMPONENTS);
         if (hudObj != null) {
             cfg.setDefaultHudComponents(fromJsonHudComponents(hudObj));
@@ -101,17 +117,37 @@ public final class ConfigJsonMapper {
         return cfg;
     }
 
+    static Profile readDefaultProfile(JsonObject root) {
+        return isString(root, DEFAULT_PROFILE)
+                ? Profile.fromString(root.get(DEFAULT_PROFILE).getAsString())
+                : null;
+    }
+
     public static JsonObject toJson(PlayerConfig cfg) {
         JsonObject root = new JsonObject();
-        root.add(HUD_COMPONENTS, toJson(cfg.getHudComponents()));
-        root.add(DYNAMIC_HUD, toJson(cfg.getDynamicHud()));
+        Profile profile = ProfilePresets.resolveCurrentProfile(cfg.getHudComponents(), cfg.getDynamicHud());
+        root.addProperty(PROFILE, profile.name());
+        if (profile == Profile.CUSTOM) {
+            root.add(HUD_COMPONENTS, toJson(cfg.getHudComponents()));
+            root.add(DYNAMIC_HUD, toJson(cfg.getDynamicHud()));
+        }
         return root;
+    }
+
+    static Profile readPlayerProfile(JsonObject root) {
+        return isString(root, PROFILE) ? Profile.fromString(root.get(PROFILE).getAsString()) : null;
     }
 
     public static PlayerConfig fromJsonPlayer(JsonObject root) {
         PlayerConfig cfg = new PlayerConfig();
 
         if (root == null) {
+            return cfg;
+        }
+
+        Profile profile = readPlayerProfile(root);
+        if (profile != null && profile != Profile.CUSTOM) {
+            ProfilePresets.applyTo(cfg, profile);
             return cfg;
         }
 
@@ -183,7 +219,7 @@ public final class ConfigJsonMapper {
             DynamicHudRuleConfig loaded = fromJsonDynamicHudRuleConfig(sectionEl.getAsJsonObject());
             DynamicHudRuleConfig target = entry.requireDynamicRuleConfig(cfg);
 
-            target.setRules(loaded.getRules());
+            target.setRules(loaded.getRulesView());
             target.setThreshold(loaded.getThreshold());
         }
 

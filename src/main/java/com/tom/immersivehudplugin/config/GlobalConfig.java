@@ -2,11 +2,13 @@ package com.tom.immersivehudplugin.config;
 
 import com.tom.immersivehudplugin.hud.component.HudComponentRegistry;
 
+import com.tom.immersivehudplugin.profiles.Profile;
+import com.tom.immersivehudplugin.profiles.ProfilePresets;
+
 public final class GlobalConfig {
 
     public static final int INTERVAL_MS = 250;
     public static final int HIDE_DELAY_MS = 2000;
-    public static final int INITIAL_HUD_GRACE_MS = 2000;
 
     public static final float RETICLE_TARGET_RANGE = 8.0f;
     public static final float COMBAT_SCAN_RANGE = 8f;
@@ -15,10 +17,16 @@ public final class GlobalConfig {
     public static final double LOS_NPC_TARGET_HEIGHT = 1.0d;
     public static final double LOS_TARGET_EPSILON = 0.15d;
 
+    private boolean openConfigOnFirstJoin = true;
+    private Profile defaultProfile = Profile.VANILLA;
     private String configVersion = "";
+    private ConfigShortcut configShortcut = new ConfigShortcut();
+
+    public ConfigShortcut getConfigShortcut() { return configShortcut; }
+
+    public void setConfigShortcut(ConfigShortcut shortcut) { this.configShortcut = shortcut; }
     private int intervalMs = INTERVAL_MS;
     private int hideDelayMs = HIDE_DELAY_MS;
-    private int initialHudGraceMs = INITIAL_HUD_GRACE_MS;
 
     private float reticleTargetRange = RETICLE_TARGET_RANGE;
     private float combatScanRange = COMBAT_SCAN_RANGE;
@@ -29,6 +37,33 @@ public final class GlobalConfig {
 
     private HudComponentsConfig defaultHudComponents = HudComponentRegistry.buildDefaultHudComponents();
     private DynamicHudConfig defaultDynamicHud = HudComponentRegistry.buildDefaultDynamicHud();
+
+    public boolean isOpenConfigOnFirstJoin() {
+        return openConfigOnFirstJoin;
+    }
+
+    public void setOpenConfigOnFirstJoin(boolean openConfigOnFirstJoin) {
+        this.openConfigOnFirstJoin = openConfigOnFirstJoin;
+    }
+
+    public Profile getDefaultProfile() {
+        return defaultProfile == null ? Profile.CUSTOM : defaultProfile;
+    }
+
+    public void setDefaultProfile(Profile defaultProfile) {
+        this.defaultProfile = defaultProfile;
+    }
+
+    PlayerConfig createPlayerConfig() {
+        Profile profile = getDefaultProfile();
+        if (profile == Profile.CUSTOM) {
+            return PlayerConfig.fromDefaults(getDefaultHudComponents(), getDefaultDynamicHud());
+        }
+
+        PlayerConfig cfg = new PlayerConfig();
+        ProfilePresets.applyTo(cfg, profile);
+        return cfg;
+    }
 
     public String getConfigVersion() {
         return configVersion;
@@ -52,14 +87,6 @@ public final class GlobalConfig {
 
     public void setHideDelayMs(int hideDelayMs) {
         this.hideDelayMs = hideDelayMs;
-    }
-
-    public int getInitialHudGraceMs() {
-        return initialHudGraceMs;
-    }
-
-    public void setInitialHudGraceMs(int initialHudGraceMs) {
-        this.initialHudGraceMs = initialHudGraceMs;
     }
 
     public float getReticleTargetRange() {
@@ -139,18 +166,20 @@ public final class GlobalConfig {
     public boolean sanitize() {
         boolean changed = false;
 
-        if (intervalMs <= 200 || intervalMs > 1000) {
+        changed |= configShortcut.sanitize();
+
+        if (defaultProfile == null) {
+            defaultProfile = Profile.CUSTOM;
+            changed = true;
+        }
+
+        if (intervalMs < 200 || intervalMs > 1000) {
             intervalMs = INTERVAL_MS;
             changed = true;
         }
 
         if (hideDelayMs < 0 || hideDelayMs > 3000) {
             hideDelayMs = HIDE_DELAY_MS;
-            changed = true;
-        }
-
-        if (initialHudGraceMs < 0 || initialHudGraceMs > 3000) {
-            initialHudGraceMs = INITIAL_HUD_GRACE_MS;
             changed = true;
         }
 
@@ -179,7 +208,7 @@ public final class GlobalConfig {
             changed = true;
         }
 
-        if (reticleTargetRange <= 0f) {
+        if (reticleTargetRange <= 0f || reticleTargetRange > 24f) {
             reticleTargetRange = RETICLE_TARGET_RANGE;
             changed = true;
         }

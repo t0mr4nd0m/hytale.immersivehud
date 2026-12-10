@@ -1,26 +1,38 @@
 package com.tom.immersivehudplugin.runtime.context;
 
+import com.hypixel.hytale.server.core.inventory.InventoryComponent;
 import com.tom.immersivehudplugin.hud.trigger.HudTrigger;
 import com.tom.immersivehudplugin.hud.trigger.HudTriggerContext;
 import com.tom.immersivehudplugin.runtime.PlayerHudState;
+import com.tom.immersivehudplugin.runtime.HudDetectionPlan;
 
 import java.util.EnumSet;
+import javax.annotation.Nullable;
 
 public final class HudTriggerContextFactory {
 
-    public HudTriggerContext create(PlayerHudState state, long now) {
+    public HudTriggerContext create(PlayerHudState state, long now, HudDetectionPlan plan) {
+        return create(state, now, plan, null);
+    }
+
+    public HudTriggerContext create(PlayerHudState state, long now, HudDetectionPlan plan,
+                                    @Nullable PlayerTickContext tickContext) {
 
         EnumSet<HudTrigger> activeSignals = EnumSet.noneOf(HudTrigger.class);
 
-        for (HudTrigger trigger : HudTrigger.values()) {
+        for (HudTrigger trigger : plan.triggers()) {
             if (trigger.source() != HudTrigger.Source.SIGNAL) { continue; }
-            if (state.t.active(trigger, now)) { activeSignals.add(trigger); }
-        }
-
-        addWeaponSignals(activeSignals, state, now);
-
-        if (state.heldItem.buildingBlockInHand) {
-            activeSignals.add(HudTrigger.HOLDING_BUILDING_BLOCK);
+            boolean active = switch (trigger) {
+                case HAS_ASSIGNED_RUNE ->
+                        state.heldItem.hasAnyWeaponInHand() && hasAssignedRune(tickContext);
+                case HOLDING_RANGED_WEAPON -> state.heldItem.rangedWeaponInHand;
+                case HOLDING_MELEE_WEAPON -> state.heldItem.meleeWeaponInHand;
+                case HOLDING_BUILDING_BLOCK -> state.heldItem.buildingBlockInHand;
+                case CHARGING_WEAPON, BLOCKING_ATTACK ->
+                        state.heldItem.hasAnyWeaponInHand() && state.t.active(trigger, now);
+                default -> state.t.active(trigger, now);
+            };
+            if (active) activeSignals.add(trigger);
         }
 
         return new HudTriggerContext(
@@ -32,25 +44,10 @@ public final class HudTriggerContextFactory {
         );
     }
 
-    private void addWeaponSignals(
-            EnumSet<HudTrigger> activeSignals,
-            PlayerHudState state,
-            long now
-    ) {
-        if (state.heldItem.hasAnyWeaponInHand() && state.t.active(HudTrigger.CHARGING_WEAPON, now)) {
-            activeSignals.add(HudTrigger.CHARGING_WEAPON);
-        }
-
-        if (state.heldItem.hasAnyWeaponInHand() && state.t.active(HudTrigger.BLOCKING_ATTACK, now)) {
-            activeSignals.add(HudTrigger.BLOCKING_ATTACK);
-        }
-
-        if (state.heldItem.rangedWeaponInHand) {
-            activeSignals.add(HudTrigger.HOLDING_RANGED_WEAPON);
-        }
-
-        if (state.heldItem.meleeWeaponInHand) {
-            activeSignals.add(HudTrigger.HOLDING_MELEE_WEAPON);
-        }
+    private boolean hasAssignedRune(@Nullable PlayerTickContext context) {
+        if (context == null) return false;
+        var slots = context.store().getComponent(context.ref(), InventoryComponent.AbilitySlots.getComponentType());
+        return slots != null && !slots.getInventory().isEmpty();
     }
+
 }

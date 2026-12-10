@@ -1,14 +1,19 @@
 package com.tom.immersivehudplugin.runtime.signal;
 
+import com.hypixel.hytale.builtin.mounts.MountedComponent;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.protocol.InteractionType;
 import com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockType;
+import com.hypixel.hytale.server.core.modules.entity.component.Interactable;
+import com.hypixel.hytale.server.core.modules.interaction.Interactions;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.core.util.TargetUtil;
+import com.hypixel.hytale.server.npc.role.support.StateSupport;
 import com.tom.immersivehudplugin.config.GlobalConfig;
 import com.tom.immersivehudplugin.hud.trigger.HudTrigger;
 import com.tom.immersivehudplugin.runtime.PlayerHudState;
+import com.tom.immersivehudplugin.runtime.HudDetectionPlan;
 import com.tom.immersivehudplugin.runtime.context.PlayerTickContext;
 
 import com.hypixel.hytale.server.core.universe.world.chunk.section.BlockSection;
@@ -26,12 +31,14 @@ public final class ReticleSignalTracker {
             PlayerTickContext tickContext,
             GlobalConfig global,
             long now,
-            int hideDelay
+            int hideDelay,
+            HudDetectionPlan plan
     ) {
-        if (!shouldScanReticle(state, global, now)) return;
+        // Zero-delay signals have no retention to bridge a skipped HUD update.
+        if (hideDelay > 0 && !shouldScanReticle(state, global, now)) return;
 
         float targetRange = reticleTargetRange(global);
-        ReticleScanResult scan = scanReticle(world, tickContext, targetRange);
+        ReticleScanResult scan = scanReticle(world, tickContext, targetRange, plan);
 
         if (scan.targetEntity()) state.t.pulse(HudTrigger.TARGET_ENTITY, now, hideDelay);
 
@@ -67,21 +74,22 @@ public final class ReticleSignalTracker {
     private ReticleScanResult scanReticle(
             World world,
             PlayerTickContext tickContext,
-            float targetRange
+            float targetRange,
+            HudDetectionPlan plan
     ) {
-        Ref<EntityStore> target = TargetUtil.getTargetEntity(
+        Ref<EntityStore> target = plan.requires(HudTrigger.TARGET_ENTITY) ? TargetUtil.getTargetEntity(
                 tickContext.ref(),
                 targetRange,
                 tickContext.store()
-        );
-        boolean hasEntityTarget = target != null && target.isValid() && !target.equals(tickContext.ref());
+        ) : null;
+        boolean hasEntityTarget = isInteractableEntity(target, tickContext);
 
         boolean lookingAtInteractable = false;
-        var blockPos = TargetUtil.getTargetBlock(
+        var blockPos = plan.requires(HudTrigger.INTERACTABLE_BLOCK) ? TargetUtil.getTargetBlock(
                 tickContext.ref(),
                 targetRange,
                 tickContext.store()
-        );
+        ) : null;
 
         if (blockPos != null) {
             BlockType blockType = getBlockType(world, blockPos);
@@ -89,6 +97,23 @@ public final class ReticleSignalTracker {
         }
 
         return new ReticleScanResult(hasEntityTarget, lookingAtInteractable);
+    }
+
+    private boolean isInteractableEntity(@Nullable Ref<EntityStore> target, PlayerTickContext tickContext) {
+        if (target == null || !target.isValid() || target.equals(tickContext.ref())) return false;
+
+        var store = tickContext.store();
+        if (store.getComponent(target, Interactable.getComponentType()) == null) return false;
+
+        // Hytale suppresses entity interaction prompts while the player is mounted.
+        if (store.getComponent(tickContext.ref(), MountedComponent.getComponentType()) != null) return false;
+
+        var interactions = store.getComponent(target, Interactions.getComponentType());
+        if (interactions != null && interactions.getInteractionId(InteractionType.Use) != null) return true;
+
+        // NPC behavior can enable interactions such as taming for individual players.
+        var npcState = store.getComponent(target, StateSupport.getComponentType());
+        return npcState != null && npcState.willInteractWith(tickContext.ref());
     }
 
     private record ReticleScanResult(
