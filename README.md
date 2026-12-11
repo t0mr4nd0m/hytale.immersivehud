@@ -1,6 +1,6 @@
 <img src="src/main/resources/Common/UI/Custom/Assets/header.png" alt="Immersive Boats"/>
 
-<span style="color:orange">ImmersiveHUD</span> is a lightweight, fully configurable Hytale mod designed to reduce visual HUD noise without losing critical information.
+<span style="color:orange">Immersive HUD</span> is a lightweight, fully configurable Hytale mod designed to reduce visual HUD noise without losing critical information.
 
 Instead of disabling HUD elements, it makes them context-aware: they appear only when relevant and disappear when not needed.
 
@@ -33,7 +33,7 @@ By T0m.R4nD0m / [t0mr4nd0m@gmail.com](mailto:t0mr4nd0m@gmail.com)
 
 ## ⚡ Quick Start
 
-Get <span style="color:orange">ImmersiveHUD</span> running in under a minute:
+Get <span style="color:orange">Immersive HUD</span> running in under a minute:
 
 ### 1. Install the mod
 
@@ -44,7 +44,7 @@ Get <span style="color:orange">ImmersiveHUD</span> running in under a minute:
 
 - **CurseForge App** :
   - Install [CurseForge App](https://www.curseforge.com/download/app)
-  - Search 'ImmersiveHud' mod and install it
+  - Search 'Immersive Hud' mod and install it
 
 - **Manually** :
   - Download the latest release `.jar` from the [Releases](https://github.com/t0mr4nd0m/hytale.immersivehud/releases) page
@@ -70,7 +70,7 @@ Get <span style="color:orange">ImmersiveHUD</span> running in under a minute:
 
 ## 📖 How it works
 
-ImmersiveHud combines two visibility models.
+Immersive Hud combines two visibility models.
 
 ### 🅰️ Static visibility
 
@@ -97,7 +97,7 @@ Examples:
 
 ## 📘 HUD Components
 
-HUD components supported by ImmersiveHUD
+HUD components supported by Immersive HUD
 
 | Component                                        | Group   | Type     | Default state | Default rules                                                                                   | Default Threshold |
 |--------------------------------------------------|---------|----------|---------------|-------------------------------------------------------------------------------------------------|-------------------|
@@ -204,13 +204,13 @@ You can switch between them instantly.
 
 ## ⚙️ Configuration
 
-To configure ImmersiveHud behaviour you can edit manually the player config file or even better use in-game **Config UI**
+To configure Immersive Hud behaviour you can edit manually the player config file or even better use in-game **Config UI**
 
 ### Config UI
 
 Use command `/ihud config` to open in-game configuration UI to manage visibility, rules and profiles interactively.
 
-The configuration UI pauses private singleplayer games while open. Dedicated servers and games shared over LAN or with friends keep running. Closing the UI only releases a pause initiated by ImmersiveHUD.
+The configuration UI pauses private singleplayer games while open. Dedicated servers and games shared over LAN or with friends keep running. Closing the UI only releases a pause initiated by Immersive HUD.
 
 1. Open the **PROFILES** tab and select one of the available profiles to start customizing your experience.
 <p style="text-align:center;"><img src="assets/001_iHUD_Config_Profiles.png" alt="Immersive HUD Config Profiles"/></p>
@@ -224,7 +224,7 @@ The configuration UI pauses private singleplayer games while open. Dedicated ser
 
 ---
 
-ImmersiveHud uses two configuration layers:
+Immersive Hud uses two configuration layers:
 
 1. Server configuration (Global)
 2. Per-player configuration
@@ -235,11 +235,11 @@ ImmersiveHud uses two configuration layers:
 
 The global configuration file is created automatically when the mod is first loaded.
 
-Server administrators can configure HUD detection, timing, the configuration shortcut, and the initial HUD for new players. ImmersiveHud writes the two custom sections when saving with `CUSTOM`.
+Server administrators can configure HUD detection, timing, the configuration shortcut, and the initial HUD for new players. Immersive Hud writes the two custom sections when saving with `CUSTOM`.
 
 | Parameter | Description | Min | Max | Default |
 | --- | --- | --- | --- | --- |
-| `ConfigVersion` | ImmersiveHud mod version; updated automatically. | - | - | Installed mod version |
+| `ConfigVersion` | Immersive Hud mod version; updated automatically. | - | - | Installed mod version |
 | `configShortcut.enabled` | Set to `true` to enable the experimental configuration shortcut for all players. | - | - | `false` |
 | `configShortcut.modifier` | Required modifier action. Currently only `CROUCH` is supported. | - | - | `CROUCH` |
 | `configShortcut.action` | Action used with crouch: `OPEN_MAP` or `OPEN_POCKET_CRAFTING`. | - | - | `OPEN_MAP` |
@@ -556,7 +556,7 @@ Asset-pack settings are configured directly in `src/main/resources/manifest.json
 Import `pom.xml` to open the project in your IDE.
 
 The build produces a shaded mod jar named:
-> target/ImmersiveHud-1.2.9.jar
+> target/ImmersiveHud-1.3.0.jar
 
 ---
 
