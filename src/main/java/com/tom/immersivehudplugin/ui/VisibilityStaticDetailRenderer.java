@@ -72,7 +72,7 @@ final class VisibilityStaticDetailRenderer {
         String stateButtonSelector = rowRoot + " #StaticComponentVisibilityButton";
         String stateLabelSelector = rowRoot + " #StaticComponentVisibilityStateLabel";
 
-        commands.set(labelSelector + ".TextSpans", Message.raw(entry.label()));
+        commands.set(labelSelector + ".TextSpans", componentLabel(entry));
         commands.set(
                 stateLabelSelector + ".Text",
                 Message.translation(session.isHidden(entry) ? HIDDEN_LABEL : VISIBLE_LABEL)
@@ -87,6 +87,12 @@ final class VisibilityStaticDetailRenderer {
         );
     }
 
+    private static Message componentLabel(HudComponent entry) {
+        return "bossbar".equals(entry.key())
+                ? Message.translation("immersivehud.gui.component.bossbar")
+                : Message.raw(entry.label());
+    }
+
     void updateRow(
             @Nonnull UICommandBuilder commands,
             @Nonnull HudConfigUiSession session,
@@ -97,7 +103,7 @@ final class VisibilityStaticDetailRenderer {
             return;
         }
 
-        commands.set(rowRoot + " #StaticComponentLabel.TextSpans", Message.raw(entry.label()));
+        commands.set(rowRoot + " #StaticComponentLabel.TextSpans", componentLabel(entry));
         commands.set(
                 rowRoot + " #StaticComponentVisibilityStateLabel.Text",
                 Message.translation(session.isHidden(entry) ? HIDDEN_LABEL : VISIBLE_LABEL)

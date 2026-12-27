@@ -15,9 +15,19 @@ public final class ProfilePresetsTest {
             if (profile == Profile.CUSTOM) continue;
             verifyIndependentProfile(profile);
             verifyProfilePersistence(profile);
+            verify(profile + " keeps Boss Bar visible", !preset(profile).getHudComponents().isHideBossBarHud());
         }
 
         PlayerConfig balanced = preset(Profile.BALANCED);
+        balanced.getHudComponents().setHideBossBarHud(true);
+        verify("Hiding Boss Bar selects Custom", resolve(balanced) == Profile.CUSTOM);
+        var saved = ConfigJsonMapper.toJson(balanced);
+        verify("Boss Bar survives a save and reload",
+                ConfigJsonMapper.fromJsonPlayer(saved).getHudComponents().isHideBossBarHud());
+        saved.getAsJsonObject("HudComponents").remove("HideBossbar");
+        verify("Older configurations keep Boss Bar visible",
+                !ConfigJsonMapper.fromJsonPlayer(saved).getHudComponents().isHideBossBarHud());
+        balanced.getHudComponents().setHideBossBarHud(false);
         verify("Balanced includes construction", balanced.getDynamicHud().getReticle()
                 .hasRule(HudTrigger.HOLDING_BUILDING_BLOCK));
         PlayerConfig immersive = preset(Profile.IMMERSIVE);

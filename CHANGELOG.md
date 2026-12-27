@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.4.0
+
+### HUD and profiles
+
+- Added **Boss Bar** to the static HUD settings. It stays visible by default in all built-in profiles.
+
+### Performance
+
+- When a HUD update both hides and shows components, Immersive HUD now sends a single packet.
+
 ## v1.3.0
 
 ### HUD and profiles

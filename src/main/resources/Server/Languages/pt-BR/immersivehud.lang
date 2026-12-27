@@ -108,6 +108,7 @@ gui.threshold="ABAIXO DE"
 msg.visibility.disabled.triggers="Gatilhos desativados enquanto o componente está definido como VISÍVEL"
 msg.visibility.no.triggers="Nenhum gatilho ativo. Este componente permanecerá oculto o tempo todo"
 
+gui.component.bossbar="Barra do chefe"
 gui.component.state.hidden="oculto"
 gui.component.state.visible="visível"
 gui.trigger.has_assigned_rune.label="Tem uma runa atribuída"

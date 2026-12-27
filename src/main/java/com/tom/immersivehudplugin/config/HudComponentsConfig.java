@@ -48,6 +48,9 @@ public final class HudComponentsConfig {
     public boolean isHideNotificationsHud() { return getByKey("notifications"); }
     public void setHideNotificationsHud(boolean v) { setByKey("notifications", v); }
 
+    public boolean isHideBossBarHud() { return getByKey("bossbar"); }
+    public void setHideBossBarHud(boolean v) { setByKey("bossbar", v); }
+
     public boolean isHideSpeedometerHud() { return getByKey("speedometer"); }
     public void setHideSpeedometerHud(boolean v) { setByKey("speedometer", v); }
 

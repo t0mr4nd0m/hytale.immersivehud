@@ -110,9 +110,10 @@ HUD components supported by Immersive HUD
 | <span style="color:orange">oxygen</span> 📊      | Bars    | Dynamic  | Hidden        | `OXYGEN_NOT_FULL`                                                                               | 100               |
 | <span style="color:orange">statusicons</span> ⚠️| UI      | Dynamic  | Hidden        | `HOTBAR_INPUT` `IN_COMBAT` | —                 |
 | <span style="color:orange">ammo</span>           | UI      | Dynamic  | Hidden        | `HOLDING_RANGED_WEAPON` `IN_COMBAT` | —                 |
-| <span style="color:orange">abilities</span>      | UI      | Dynamic  | Hidden        | None | - |
+| <span style="color:orange">abilities</span>      | UI      | Dynamic  | Hidden        | `HOLDING_RANGED_WEAPON` `HOLDING_MELEE_WEAPON` `IN_COMBAT`| - |
 | inputbindings                                    | UI      | Static   | Hidden        | —                                                                                               | —                 |
 | notifications                                    | UI      | Static   | Hidden        | —                                                                                               | —                 |
+| bossbar                                          | UI      | Static   | Visible       | —                                                                                               | —                 |
 | speedometer                                      | UI      | Static   | Visible       | —                                                                                               | —                 |
 | utilityslotselector                              | UI      | Static   | Visible       | —                                                                                               | —                 |
 | chat                                             | Social  | Static   | Visible       | —                                                                                               | —                 |
@@ -322,6 +323,7 @@ Example with `CUSTOM`, using the visibility settings and rules below.
     "HideAbilities": true,
     "HideInputbindings": true,
     "HideNotifications": true,
+    "HideBossbar": false,
     "HideSpeedometer": false,
     "HideUtilityslotselector": false,
     "HideChat": false,
@@ -442,6 +444,7 @@ Name: _d79b674a-9e8f-49a2-b7b0-8adf427df179.json_
     "HideAbilities": true,
     "HideInputbindings": true,
     "HideNotifications": true,
+    "HideBossbar": false,
     "HideSpeedometer": false,
     "HideUtilityslotselector": false,
     "HideChat": false,
@@ -556,7 +559,7 @@ Asset-pack settings are configured directly in `src/main/resources/manifest.json
 Import `pom.xml` to open the project in your IDE.
 
 The build produces a shaded mod jar named:
-> target/ImmersiveHud-1.3.0.jar
+> target/immersive-hud-1.4.0.jar
 
 ---
 

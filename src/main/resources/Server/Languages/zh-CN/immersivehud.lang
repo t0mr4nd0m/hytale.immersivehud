@@ -108,6 +108,7 @@ gui.threshold="低于"
 msg.visibility.disabled.triggers="组件设为显示时，触发条件将被禁用"
 msg.visibility.no.triggers="没有已启用的触发条件。此组件将始终隐藏"
 
+gui.component.bossbar="首领血条"
 gui.component.state.hidden="隐藏"
 gui.component.state.visible="显示"
 gui.trigger.has_assigned_rune.label="已分配符文"

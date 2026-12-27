@@ -108,6 +108,7 @@ gui.threshold="EN DESSOUS DE"
 msg.visibility.disabled.triggers="Les déclencheurs sont désactivés lorsque le composant est réglé sur VISIBLE"
 msg.visibility.no.triggers="Aucun déclencheur actif. Ce composant restera masqué en permanence"
 
+gui.component.bossbar="Barre du boss"
 gui.component.state.hidden="masqué"
 gui.component.state.visible="visible"
 gui.trigger.has_assigned_rune.label="Rune assignée"

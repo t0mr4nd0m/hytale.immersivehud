@@ -108,6 +108,7 @@ gui.threshold="POR DEBAJO DE"
 msg.visibility.disabled.triggers="Los activadores están deshabilitados mientras el componente está configurado como VISIBLE"
 msg.visibility.no.triggers="No hay activadores activos. Este componente permanecerá oculto en todo momento"
 
+gui.component.bossbar="Barra del jefe"
 gui.component.state.hidden="oculto"
 gui.component.state.visible="visible"
 gui.trigger.has_assigned_rune.label="Tiene una runa asignada"

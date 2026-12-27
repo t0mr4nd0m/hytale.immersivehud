@@ -251,4 +251,6 @@ $C.@PageOverlay {
             }
         }
     }
+
+    $C.@BackButton {}
 }

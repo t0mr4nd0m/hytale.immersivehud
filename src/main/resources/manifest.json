@@ -1,6 +1,6 @@
 {
-    "Group": "T0mR4nD0m",
-    "Name": "ImmersiveHud",
+    "Group": "${groupId}",
+    "Name": "${name}",
     "Version": "${project.version}",
     "Description": "Lightweight, configurable immersive HUD auto-hide plugin for Hytale.",
     "Authors": [

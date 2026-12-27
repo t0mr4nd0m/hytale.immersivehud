@@ -108,6 +108,7 @@ gui.threshold="ALTINDA"
 msg.visibility.disabled.triggers="Bileşen GÖRÜNÜR olarak ayarlandığında tetikleyiciler devre dışıdır"
 msg.visibility.no.triggers="Etkin tetikleyici yok. Bu bileşen her zaman gizli kalır"
 
+gui.component.bossbar="Boss çubuğu"
 gui.component.state.hidden="gizli"
 gui.component.state.visible="görünür"
 gui.trigger.has_assigned_rune.label="Atanmış rün var"

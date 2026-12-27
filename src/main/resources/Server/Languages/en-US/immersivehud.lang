@@ -108,6 +108,7 @@ gui.threshold="BELOW"
 msg.visibility.disabled.triggers="Triggers disabled while component is set to VISIBLE"
 msg.visibility.no.triggers="No active triggers. This component will remain hidden at all times"
 
+gui.component.bossbar="Boss Bar"
 gui.component.state.hidden="hidden"
 gui.component.state.visible="visible"
 gui.trigger.has_assigned_rune.label="Has assigned rune"
