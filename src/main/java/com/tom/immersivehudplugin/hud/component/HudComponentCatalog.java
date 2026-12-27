@@ -13,6 +13,7 @@ import java.util.function.Function;
 import static com.hypixel.hytale.protocol.packets.interface_.HudComponent.Abilities;
 import static com.hypixel.hytale.protocol.packets.interface_.HudComponent.AmmoIndicator;
 import static com.hypixel.hytale.protocol.packets.interface_.HudComponent.BlockVariantSelector;
+import static com.hypixel.hytale.protocol.packets.interface_.HudComponent.BossBar;
 import static com.hypixel.hytale.protocol.packets.interface_.HudComponent.BuilderToolsLegend;
 import static com.hypixel.hytale.protocol.packets.interface_.HudComponent.BuilderToolsMaterialSlotSelector;
 import static com.hypixel.hytale.protocol.packets.interface_.HudComponent.Chat;
@@ -279,6 +280,15 @@ final class HudComponentCatalog {
                         HudComponentsConfig::isHideNotificationsHud,
                         HudComponentsConfig::setHideNotificationsHud,
                         true
+                ),
+                staticComponent(
+                        "bossbar",
+                        "Boss Bar",
+                        HudComponentRegistry.Group.UI,
+                        BossBar,
+                        HudComponentsConfig::isHideBossBarHud,
+                        HudComponentsConfig::setHideBossBarHud,
+                        false
                 ),
                 staticComponent(
                         "speedometer",

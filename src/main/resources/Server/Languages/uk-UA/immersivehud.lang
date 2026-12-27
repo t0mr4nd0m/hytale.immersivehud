@@ -108,6 +108,7 @@ gui.threshold="НИЖЧЕ"
 msg.visibility.disabled.triggers="Тригери вимкнено, доки компонент налаштовано як ВИДИМИЙ"
 msg.visibility.no.triggers="Немає активних тригерів. Цей компонент завжди буде прихований"
 
+gui.component.bossbar="Смужка боса"
 gui.component.state.hidden="прихований"
 gui.component.state.visible="видимий"
 gui.trigger.has_assigned_rune.label="Є призначена руна"

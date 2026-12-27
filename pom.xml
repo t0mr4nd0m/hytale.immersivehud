@@ -1,16 +1,18 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.tom</groupId>
-  <artifactId>immersivehud</artifactId>
-  <version>1.3.0</version>
+  <artifactId>immersive-hud</artifactId>
+  <version>1.4.0</version>
   <name>Immersive Hud</name>
+
   <properties>
     <skipTests>false</skipTests>
     <maven.compiler.release>25</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <hytale.build>0.8.1</hytale.build>
-    <hytale.build.supported>0.8.0</hytale.build.supported>
+    <hytale.version>0.8.1</hytale.version>
+    <hytale.build.supported>^0.8.0</hytale.build.supported>
   </properties>
+
   <repositories>
     <repository>
       <id>hytale-release</id>
@@ -21,6 +23,7 @@
       <url>https://maven.hytale.com/pre-release</url>
     </repository>
   </repositories>
+
   <dependencies>
     <dependency>
       <groupId>com.google.code.gson</groupId>
@@ -30,12 +33,13 @@
     <dependency>
       <groupId>com.hypixel.hytale</groupId>
       <artifactId>Server</artifactId>
-      <version>${hytale.build}</version>
+      <version>${hytale.version}</version>
       <scope>provided</scope>
     </dependency>
   </dependencies>
+
   <build>
-    <finalName>ImmersiveHud-${project.version}</finalName>
+    <finalName>${project.artifactId}-${project.version}</finalName>
     <resources>
       <resource>
         <directory>src/main/resources</directory>
@@ -155,6 +159,20 @@
                 <argument>-classpath</argument>
                 <classpath />
                 <argument>com.tom.immersivehudplugin.runtime.HudTimersTest</argument>
+              </arguments>
+            </configuration>
+          </execution>
+          <execution>
+            <id>HudDeltaApplierTest</id>
+            <phase>test</phase>
+            <goals>
+              <goal>exec</goal>
+            </goals>
+            <configuration>
+              <arguments>
+                <argument>-classpath</argument>
+                <classpath />
+                <argument>com.tom.immersivehudplugin.runtime.visibility.HudDeltaApplierTest</argument>
               </arguments>
             </configuration>
           </execution>

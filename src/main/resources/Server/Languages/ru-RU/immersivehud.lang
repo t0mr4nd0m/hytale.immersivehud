@@ -108,6 +108,7 @@ gui.threshold="НИЖЕ"
 msg.visibility.disabled.triggers="Триггеры отключены, пока компонент настроен как ВИДИМЫЙ"
 msg.visibility.no.triggers="Нет активных триггеров. Этот компонент будет скрыт постоянно"
 
+gui.component.bossbar="Полоса босса"
 gui.component.state.hidden="скрыт"
 gui.component.state.visible="виден"
 gui.trigger.has_assigned_rune.label="Назначена руна"
